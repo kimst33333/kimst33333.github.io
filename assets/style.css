@@ -755,3 +755,13 @@ body { word-break: keep-all; overflow-wrap: break-word; }
 @media screen and (max-width: 640px) {
   .post table th, .post table td { padding: 0.5rem 0.4rem; font-size: 1.0625rem; line-height: 1.55; }
 }
+
+/* 글 맨 위 '한눈에 보기' */
+.answer-box { border: 2px solid var(--accent-dark); border-radius: 14px; padding: 0.875rem 1.125rem; margin: 1rem 0 1.25rem; background: #fffdf9; }
+.post .answer-box p { margin: 0 0 0.25rem; font-size: 1.125rem; }
+.answer-box p span { font-size: 1rem; color: #5a5a5a; margin-left: 0.375rem; }
+.answer-box dl { margin: 0; }
+.answer-box dl div { display: flex; gap: 0.75rem; padding: 0.5rem 0; border-top: 1px solid var(--border); }
+.answer-box dt { flex: 0 0 6.5rem; font-weight: 700; line-height: 1.55; word-break: keep-all; }
+.answer-box dd { margin: 0; line-height: 1.55; word-break: keep-all; }
+@media screen and (max-width: 640px) { .answer-box dt { flex-basis: 5rem; } }
