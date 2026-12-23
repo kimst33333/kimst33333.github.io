@@ -726,3 +726,32 @@ body { word-break: keep-all; overflow-wrap: break-word; }
 
 /* 어두운 쿠키 안내 바탕에서 링크가 보이도록 */
 .cookie-consent a { color: #ffd9a0; }
+
+/* 재방송 찾기 (2026-12-23) */
+.rerun [hidden] { display: none !important; }
+.rerun h2 { margin: 2rem 0 0.75rem; font-size: 1.375rem; }
+.rr-stamp { margin: 0 0 1rem; font-weight: 700; }
+.rr-old { border: 2px solid var(--accent); border-radius: 12px; padding: 0.75rem 1rem; background: #fff; }
+.rr-search { display: block; font-weight: 700; }
+#rr-q { width: 100%; max-width: 30rem; min-height: 3.25rem; padding: 0.5rem 1rem; font: inherit; border: 2px solid #8a7f6d; border-radius: 12px; background: #fff; color: var(--text); }
+#rr-q:focus-visible, .rr-card summary:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+.rr-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; margin: 0.625rem 0; scroll-margin-top: 1rem; }
+.rr-card summary { cursor: pointer; padding: 0.75rem 1rem; min-height: 3.5rem; line-height: 1.5; }
+.rr-name { font-weight: 700; font-size: 1.25rem; }
+.rr-next { display: block; color: #555; font-size: 1.0625rem; }
+.rr-card ul { list-style: none; margin: 0; padding: 0 1rem; }
+.rr-card li { border-top: 1px solid var(--border); padding: 0.5rem 0; line-height: 1.6; }
+.rr-card > p { margin: 0; padding: 0.625rem 1rem; border-top: 1px solid var(--border); }
+.rr-kind { border: 1px solid #8a7f6d; border-radius: 6px; padding: 0 0.375rem; font-size: 0.9375rem; white-space: nowrap; }
+.rr-note { color: #555; font-size: 1.0625rem; line-height: 1.7; }
+.rr-official li { padding: 0.25rem 0; }
+.rerun-banner { display: block; margin: 0 0 1.5rem; padding: 1rem 1.25rem; border-radius: 14px; background: var(--accent-dark); color: #fff; text-decoration: none; line-height: 1.5; }
+.rerun-banner strong { display: block; font-size: 1.375rem; }
+.rerun-banner:visited { color: #fff; }
+.rerun-link { margin: 0.75rem 0 1.25rem; }
+.rerun-link a { display: inline-block; padding: 0.625rem 1rem; border: 2px solid var(--accent-dark); border-radius: 12px; font-weight: 700; color: var(--accent-dark); text-decoration: none; background: #fff; }
+
+/* 휴대폰에서 3칸 표가 흰 칸 밖으로 넘치지 않게 */
+@media screen and (max-width: 640px) {
+  .post table th, .post table td { padding: 0.5rem 0.4rem; font-size: 1.0625rem; line-height: 1.55; }
+}
