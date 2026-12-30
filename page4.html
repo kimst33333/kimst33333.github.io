@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="https://kimst33333.github.io/assets/icons/icon-180.png">
 <meta property="og:locale" content="ko_KR">
 <link rel="alternate" type="application/rss+xml" title="본방사수" href="feed.xml">
-<link rel="stylesheet" href="assets/style.css?v=1798590949">
+<link rel="stylesheet" href="assets/style.css?v=1798671508">
 <meta property="og:type" content="website">
 <meta property="og:title" content="최근 글 4페이지 - 본방사수">
 <meta property="og:description" content="본방사수 최근 글 목록 4페이지입니다.">
@@ -218,11 +218,15 @@
 })();
 
 (function () {
-  // 맨 위로 가기: 일정 스크롤 이상 내려가면 나타남
-  var btn = document.getElementById("back-to-top");
+  // 맨 위로 가기: 읽어 내려가는 동안은 글자를 가리지 않게 숨기고, 위로 올릴 때와 글 끝에서만 보여 준다
+  var btn = document.getElementById("back-to-top"), last = window.scrollY;
   window.addEventListener("scroll", function () {
-    btn.hidden = window.scrollY < 400;
-  });
+    var y = window.scrollY, atEnd = y + window.innerHeight > document.documentElement.scrollHeight - 300;
+    if (y < 800) btn.hidden = true;
+    else if (atEnd || y < last - 8) btn.hidden = false;
+    else if (y > last + 8) btn.hidden = true;
+    if (Math.abs(y - last) > 8) last = y;
+  }, {passive: true});
   btn.addEventListener("click", function () {
     window.scrollTo({top: 0, behavior: "smooth"});
   });

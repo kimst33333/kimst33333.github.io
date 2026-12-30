@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="https://kimst33333.github.io/assets/icons/icon-180.png">
 <meta property="og:locale" content="ko_KR">
 <link rel="alternate" type="application/rss+xml" title="본방사수" href="../feed.xml">
-<link rel="stylesheet" href="../assets/style.css?v=1798590949">
+<link rel="stylesheet" href="../assets/style.css?v=1798671508">
 <meta property="og:type" content="article">
 <meta property="og:title" content="청년감자탕 뼈해장국, 후기 대신 비교로 알아봤습니다">
 <meta property="og:description" content="공영쇼핑에서 방송된 청년감자탕 뼈해장국의 구성과, 밀키트형 국물요리 고를 때 확인할 점을 정리했습니다.">
@@ -57,7 +57,10 @@
 <figure class="post-cover"><div class="cover-frame"><img src="../assets/photos/%EA%B3%B5%EC%98%81%EC%87%BC%ED%95%91_%EC%B2%AD%EB%85%84%EA%B0%90%EC%9E%90%ED%83%95_%EB%BC%88%ED%95%B4%EC%9E%A5%EA%B5%AD.jpg" srcset="../assets/photos/%EA%B3%B5%EC%98%81%EC%87%BC%ED%95%91_%EC%B2%AD%EB%85%84%EA%B0%90%EC%9E%90%ED%83%95_%EB%BC%88%ED%95%B4%EC%9E%A5%EA%B5%AD-m.webp 800w, ../assets/photos/%EA%B3%B5%EC%98%81%EC%87%BC%ED%95%91_%EC%B2%AD%EB%85%84%EA%B0%90%EC%9E%90%ED%83%95_%EB%BC%88%ED%95%B4%EC%9E%A5%EA%B5%AD.jpg 1200w" sizes="(max-width: 860px) 100vw, 790px" width="1200" height="675" alt="뚝배기에 담긴 돼지 뼈 국물 요리" fetchpriority="high"></div><figcaption>(이미지 출처: Pexels @ makafood, 무료 라이선스 — 방송 제품과 다른 일반 이미지입니다)</figcaption></figure>
 <p class="post-note">2026년 7월 방송을 보고 정리한 글입니다. 가격과 구성, 판매 여부는 지금과 다를 수 있으니 판매 페이지에서 확인해 주세요.</p>
 <h2 id="s1">상품 소개</h2>
-<p>매장 맛이 그리운데 나가기는 귀찮을 때 있으시죠. 공영쇼핑에서 외식 브랜드 '청년감자탕'의 뼈해장국 밀키트를 선보였습니다. 매장에서 파는 감자탕·뼈해장국을 가정에서 데워 먹을 수 있게 700g씩 소분 포장한 제품으로, 냉동 유통이 일반적입니다. 팩 수(방송에서는 10팩 구성)에 따라 총 중량과 가격이 달라지니, 우리 집 식사량에 맞는 구성인지 먼저 계산해보시는 게 좋습니다. 정확한 팩 수와 가격은 방송 시점에 따라 달라질 수 있으니 결제 전 다시 확인하세요.</p>
+<p>매장 맛이 그리운데 나가기는 귀찮을 때 있으시죠. 공영쇼핑에서 외식 브랜드 '청년감자탕'의 뼈해장국 밀키트를 선보였습니다.</p>
+<p>매장에서 파는 감자탕·뼈해장국을 가정에서 데워 먹을 수 있게 700g씩 소분 포장한 제품으로, 냉동 유통이 일반적입니다.</p>
+<p>팩 수(방송에서는 10팩 구성)에 따라 총 중량과 가격이 달라지니, 우리 집 식사량에 맞는 구성인지 먼저 계산해보시는 게 좋습니다.</p>
+<p>정확한 팩 수와 가격은 방송 시점에 따라 달라질 수 있으니 결제 전 다시 확인하세요.</p>
 <p><strong>이 상품 보러 가기</strong> 같은 브랜드 제품이 판매처마다 다른 팩 수로 나옵니다 (방송 특가와 구성이 다를 수 있어 직접 비교해보세요): <a href="https://www.gongyoungshop.kr/goods/selectGoodsDetail.do?prdId=11925678" target="_blank">공영홈쇼핑에서 '청년감자탕 뼈해장국' 확인하기</a></p>
 <h2 id="s2">대체 상품 비교</h2>
 <p>밀키트형 국물요리는 팩당 중량과 염도가 브랜드마다 차이가 커서 아래 기준으로 비교해보시길 권합니다.</p>
@@ -141,11 +144,15 @@
 })();
 
 (function () {
-  // 맨 위로 가기: 일정 스크롤 이상 내려가면 나타남
-  var btn = document.getElementById("back-to-top");
+  // 맨 위로 가기: 읽어 내려가는 동안은 글자를 가리지 않게 숨기고, 위로 올릴 때와 글 끝에서만 보여 준다
+  var btn = document.getElementById("back-to-top"), last = window.scrollY;
   window.addEventListener("scroll", function () {
-    btn.hidden = window.scrollY < 400;
-  });
+    var y = window.scrollY, atEnd = y + window.innerHeight > document.documentElement.scrollHeight - 300;
+    if (y < 800) btn.hidden = true;
+    else if (atEnd || y < last - 8) btn.hidden = false;
+    else if (y > last + 8) btn.hidden = true;
+    if (Math.abs(y - last) > 8) last = y;
+  }, {passive: true});
   btn.addEventListener("click", function () {
     window.scrollTo({top: 0, behavior: "smooth"});
   });

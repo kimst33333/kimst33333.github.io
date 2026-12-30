@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="https://kimst33333.github.io/assets/icons/icon-180.png">
 <meta property="og:locale" content="ko_KR">
 <link rel="alternate" type="application/rss+xml" title="본방사수" href="../feed.xml">
-<link rel="stylesheet" href="../assets/style.css?v=1798590949">
+<link rel="stylesheet" href="../assets/style.css?v=1798671508">
 <meta property="og:type" content="article">
 <meta property="og:title" content="효도폰 등급표, 예산별로 뭘 사면 될까">
 <meta property="og:description" content="효도폰(갤럭시)을 실속형·스탠다드형·프리미엄형 등급으로 나눠 예산별로 비교했습니다.">
@@ -55,9 +55,10 @@
   <button type="button" class="share-btn" data-share-title="효도폰 등급표, 예산별로 뭘 사면 될까">공유하기</button>
   <blockquote>이 포스팅은 쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</blockquote>
 <figure class="post-cover"><div class="cover-frame"><img src="../assets/photos/%EA%B0%80%EC%9D%B4%EB%93%9C_%ED%9A%A8%EB%8F%84%ED%8F%B0_%EB%93%B1%EA%B8%89%ED%91%9C.jpg" srcset="../assets/photos/%EA%B0%80%EC%9D%B4%EB%93%9C_%ED%9A%A8%EB%8F%84%ED%8F%B0_%EB%93%B1%EA%B8%89%ED%91%9C-m.webp 800w, ../assets/photos/%EA%B0%80%EC%9D%B4%EB%93%9C_%ED%9A%A8%EB%8F%84%ED%8F%B0_%EB%93%B1%EA%B8%89%ED%91%9C.jpg 1200w" sizes="(max-width: 860px) 100vw, 790px" width="1200" height="675" alt="스마트폰을 사용하는 손" fetchpriority="high"></div><figcaption>(이미지 출처: Pexels @ Marcus Aurelius, 무료 라이선스)</figcaption></figure>
-<nav class="toc" aria-label="목차"><strong>이 글에서 볼 내용</strong><ol><li><a href="#s1">효도폰, 등급으로 나눠보면 고르기 쉽습니다</a></li><li><a href="#s2">실속형 — 갤럭시 A 시리즈</a></li><li><a href="#s3">스탠다드형 — 갤럭시 S FE 시리즈</a></li><li><a href="#s4">프리미엄형 — 갤럭시 S 최신 시리즈</a></li><li><a href="#s5">마무리</a></li><li><a href="#s6">자주 묻는 질문</a></li></ol></nav>
+<nav class="toc" aria-label="목차"><details><summary>이 글에서 볼 내용 6가지</summary><ol><li><a href="#s1">효도폰, 등급으로 나눠보면 고르기 쉽습니다</a></li><li><a href="#s2">실속형 — 갤럭시 A 시리즈</a></li><li><a href="#s3">스탠다드형 — 갤럭시 S FE 시리즈</a></li><li><a href="#s4">프리미엄형 — 갤럭시 S 최신 시리즈</a></li><li><a href="#s5">마무리</a></li><li><a href="#s6">자주 묻는 질문</a></li></ol></details></nav>
 <h2 id="s1">효도폰, 등급으로 나눠보면 고르기 쉽습니다</h2>
-<p>부모님 생신이나 명절에 스마트폰을 선물하려다가도, 막상 종류가 너무 많아 뭘 골라야 할지 막막하실 때가 많습니다. 그래서 예산 구간별로 실속형·스탠다드형·프리미엄형 세 등급으로 나눠 정리해봤습니다. 특정 방송 상품이 아니라, 등급별로 실제 판매되는 대표 라인업(갤럭시 기준)을 기준으로 비교했습니다.</p>
+<p>부모님 생신이나 명절에 스마트폰을 선물하려다가도, 막상 종류가 너무 많아 뭘 골라야 할지 막막하실 때가 많습니다. 그래서 예산 구간별로 실속형·스탠다드형·프리미엄형 세 등급으로 나눠 정리해봤습니다.</p>
+<p>특정 방송 상품이 아니라, 등급별로 실제 판매되는 대표 라인업(갤럭시 기준)을 기준으로 비교했습니다.</p>
 <h2 id="s2">실속형 — 갤럭시 A 시리즈</h2>
 <p>기본적인 전화·문자·카카오톡·유튜브 시청이면 충분하신 분께 적합합니다. 최신 플래그십보다 속도는 느리지만, 일상 사용에는 부족함이 없다고 알려져 있습니다.</p>
 <table border="1" cellpadding="6"><tr><th scope="col">확인 포인트</th><th scope="col">설명</th></tr><tr><td>가격대</td><td>세 등급 중 가장 저렴</td></tr><tr><td>배터리</td><td>통화·문자 위주면 하루 이상 무난</td></tr><tr><td>화면</td><td>큰 글씨 모드, 이지 모드 지원 여부 확인</td></tr></table>
@@ -150,11 +151,15 @@
 })();
 
 (function () {
-  // 맨 위로 가기: 일정 스크롤 이상 내려가면 나타남
-  var btn = document.getElementById("back-to-top");
+  // 맨 위로 가기: 읽어 내려가는 동안은 글자를 가리지 않게 숨기고, 위로 올릴 때와 글 끝에서만 보여 준다
+  var btn = document.getElementById("back-to-top"), last = window.scrollY;
   window.addEventListener("scroll", function () {
-    btn.hidden = window.scrollY < 400;
-  });
+    var y = window.scrollY, atEnd = y + window.innerHeight > document.documentElement.scrollHeight - 300;
+    if (y < 800) btn.hidden = true;
+    else if (atEnd || y < last - 8) btn.hidden = false;
+    else if (y > last + 8) btn.hidden = true;
+    if (Math.abs(y - last) > 8) last = y;
+  }, {passive: true});
   btn.addEventListener("click", function () {
     window.scrollTo({top: 0, behavior: "smooth"});
   });

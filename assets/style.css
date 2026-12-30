@@ -779,3 +779,25 @@ body { word-break: keep-all; overflow-wrap: break-word; }
 .search-item span { color: var(--accent-dark); font-size: 1rem; font-weight: 700; }
 .search-item strong { display: block; font-size: 1.25rem; line-height: 1.5; }
 .search-item p { margin: 0.25rem 0 0; font-size: 1.0625rem; line-height: 1.6; }
+
+/* 읽기 편하게 (2026-12-31, 인기 글 7편과 같은 휴대폰 크기로 재서 고침) */
+.post-cover figcaption, .video-embed figcaption, .body-photo figcaption { font-size: 1rem; line-height: 1.6; color: #4d5560; }
+.body-photo { margin: 1.25rem 0 1.5rem; }
+.post .body-photo img { display: block; width: 100%; height: auto; max-height: 34rem; object-fit: cover; margin: 0 0 0.5rem; border-radius: 14px; }
+.body-photo small { display: block; font-size: 0.9375rem; color: #5b6470; }
+.toc { padding: 0; }
+.toc summary, .relmap-credit summary { cursor: pointer; min-height: 3rem; padding: 0.625rem 1.25rem; font-size: 1.125rem; font-weight: 700; line-height: 1.75rem; }
+.toc ol { margin: 0; padding: 0 1.25rem 0.75rem 2.75rem; }
+.toc li { padding: 0; }
+.toc li a { display: block; padding: 0.5rem 0; min-height: 2.75rem; }
+.relmap-credit summary { padding-left: 0; font-size: 1rem; }
+@media screen and (max-width: 640px) {
+  .post, .static-page { padding: 18px 14px; }
+  .content { padding-left: 8px; padding-right: 8px; }
+  /* 휴대폰에서는 사진을 가리지 않게 방송 정보를 사진 아래로 내린다 */
+  .cover-info { position: static; flex-flow: row wrap; align-items: center; gap: 0.25rem 0.625rem; padding: 0.625rem 0.875rem; background: #2a2a2a; }
+  .cover-program { font-size: 1.1875rem; }
+  .cover-channel { font-size: 1rem; }
+  .post p + p { margin-top: 0.875rem; }
+}
+.relmap .relmap-note, .relmap .relmap-credit { font-size: 1rem; }

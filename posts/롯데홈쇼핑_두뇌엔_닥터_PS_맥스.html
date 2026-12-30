@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="https://kimst33333.github.io/assets/icons/icon-180.png">
 <meta property="og:locale" content="ko_KR">
 <link rel="alternate" type="application/rss+xml" title="본방사수" href="../feed.xml">
-<link rel="stylesheet" href="../assets/style.css?v=1798590949">
+<link rel="stylesheet" href="../assets/style.css?v=1798671508">
 <meta property="og:type" content="article">
 <meta property="og:title" content="두뇌엔 닥터 PS 맥스, 이것만은 확인하고 사세요">
 <meta property="og:description" content="롯데홈쇼핑에서 방송된 두뇌엔 닥터 PS 맥스(포스파티딜세린)의 특징과, 인지기능 영양제 고를 때 확인할 점을 정리했습니다.">
@@ -57,7 +57,10 @@
 <figure class="post-cover"><div class="cover-frame"><img src="../assets/photos/%EB%A1%AF%EB%8D%B0%ED%99%88%EC%87%BC%ED%95%91_%EB%91%90%EB%87%8C%EC%97%94_%EB%8B%A5%ED%84%B0_PS_%EB%A7%A5%EC%8A%A4.jpg" srcset="../assets/photos/%EB%A1%AF%EB%8D%B0%ED%99%88%EC%87%BC%ED%95%91_%EB%91%90%EB%87%8C%EC%97%94_%EB%8B%A5%ED%84%B0_PS_%EB%A7%A5%EC%8A%A4-m.webp 800w, ../assets/photos/%EB%A1%AF%EB%8D%B0%ED%99%88%EC%87%BC%ED%95%91_%EB%91%90%EB%87%8C%EC%97%94_%EB%8B%A5%ED%84%B0_PS_%EB%A7%A5%EC%8A%A4.jpg 1200w" sizes="(max-width: 860px) 100vw, 790px" width="1200" height="675" alt="뇌 이미지" fetchpriority="high"></div><figcaption>(이미지 출처: Unsplash, 무료 라이선스 — 방송 제품과 다른 일반 이미지입니다)</figcaption></figure>
 <p class="post-note">2026년 7월 방송을 보고 정리한 글입니다. 가격과 구성, 판매 여부는 지금과 다를 수 있으니 판매 페이지에서 확인해 주세요.</p>
 <h2 id="s1">상품 소개</h2>
-<p>포스파티딜세린 성분에 관심이 있으시다면 도움이 될 정보입니다. 롯데홈쇼핑에서 '두뇌엔 닥터 PS 맥스'를 만나보실 수 있습니다. 'PS'는 포스파티딜세린(Phosphatidylserine)의 약자로, 식약처가 인정한 기능성 원료 중 하나이며 인지기능(기억력 등) 관련 건강기능식품에 흔히 쓰이는 성분입니다. 이런 제품은 대개 순도(%)와 1일 섭취량(mg)이 핵심 스펙인데, <strong>'맥스' 라인의 정확한 순도·함량은 사전 조사로 특정하지 못했습니다</strong> — 방송/상세페이지에서 반드시 직접 확인하시기 바랍니다. 인지기능 관련 문구는 개인차가 크고 치료 목적이 아니라는 점도 유념하세요.</p>
+<p>포스파티딜세린 성분에 관심이 있으시다면 도움이 될 정보입니다. 롯데홈쇼핑에서 '두뇌엔 닥터 PS 맥스'를 만나보실 수 있습니다.</p>
+<p>'PS'는 포스파티딜세린(Phosphatidylserine)의 약자로, 식약처가 인정한 기능성 원료 중 하나이며 인지기능(기억력 등) 관련 건강기능식품에 흔히 쓰이는 성분입니다.</p>
+<p>이런 제품은 대개 순도(%)와 1일 섭취량(mg)이 핵심 스펙인데, <strong>'맥스' 라인의 정확한 순도·함량은 사전 조사로 특정하지 못했습니다</strong> — 방송/상세페이지에서 반드시 직접 확인하시기 바랍니다.</p>
+<p>인지기능 관련 문구는 개인차가 크고 치료 목적이 아니라는 점도 유념하세요.</p>
 <p><strong>이 상품 보러 가기</strong> 정확한 '맥스' 모델 확인이 어려워 브랜드·제품명으로 검색 결과를 안내합니다 (실제 방송 상품과 다를 수 있습니다): <a href="https://www.lotteimall.com/search/searchMain.lotte?headerQuery=%EB%91%90%EB%87%8C%EC%97%94+%EB%8B%A5%ED%84%B0PS" target="_blank">롯데홈쇼핑에서 '두뇌엔 닥터PS' 검색결과 보기</a></p>
 <h2 id="s2">대체 상품 비교</h2>
 <p>포스파티딜세린 제품은 순도와 부형제 여부에 따라 품질 차이가 큰 편이라, 아래 기준으로 비교해보시면 좋습니다.</p>
@@ -139,11 +142,15 @@
 })();
 
 (function () {
-  // 맨 위로 가기: 일정 스크롤 이상 내려가면 나타남
-  var btn = document.getElementById("back-to-top");
+  // 맨 위로 가기: 읽어 내려가는 동안은 글자를 가리지 않게 숨기고, 위로 올릴 때와 글 끝에서만 보여 준다
+  var btn = document.getElementById("back-to-top"), last = window.scrollY;
   window.addEventListener("scroll", function () {
-    btn.hidden = window.scrollY < 400;
-  });
+    var y = window.scrollY, atEnd = y + window.innerHeight > document.documentElement.scrollHeight - 300;
+    if (y < 800) btn.hidden = true;
+    else if (atEnd || y < last - 8) btn.hidden = false;
+    else if (y > last + 8) btn.hidden = true;
+    if (Math.abs(y - last) > 8) last = y;
+  }, {passive: true});
   btn.addEventListener("click", function () {
     window.scrollTo({top: 0, behavior: "smooth"});
   });

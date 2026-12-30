@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="https://kimst33333.github.io/assets/icons/icon-180.png">
 <meta property="og:locale" content="ko_KR">
 <link rel="alternate" type="application/rss+xml" title="본방사수" href="feed.xml">
-<link rel="stylesheet" href="assets/style.css?v=1798590949">
+<link rel="stylesheet" href="assets/style.css?v=1798671508">
 <meta property="og:type" content="website">
 <meta property="og:title" content="교양·맛집 - 본방사수">
 <meta property="og:description" content="6시 내고향, 인간극장, 생생정보 같은 교양 프로그램의 방송시간과 방송에 나온 사람·맛집을 정리합니다.">
@@ -50,22 +50,22 @@
 <h1 class="page-title">교양·맛집</h1>
 <p class="home-intro">6시 내고향, 인간극장, 생생정보 같은 교양 프로그램의 방송시간과 방송에 나온 사람·맛집을 정리합니다.</p>
 <div class="post-list">
+<a class="post-card" href="posts/교양_인간극장_경성씨네_꿈꾸는정원_여주_온실.html">
+  <img class="card-thumb" src="assets/photos/%EA%B5%90%EC%96%91_%EC%9D%B8%EA%B0%84%EA%B7%B9%EC%9E%A5_%EA%B2%BD%EC%84%B1%EC%94%A8%EB%84%A4_%EA%BF%88%EA%BE%B8%EB%8A%94%EC%A0%95%EC%9B%90_%EC%97%AC%EC%A3%BC_%EC%98%A8%EC%8B%A4-s.webp" alt="" width="480" height="270" loading="lazy">
+  <div class="card-body">
+    <p class="post-meta"><span class="badge" style="background:#a34a14">교양·맛집</span> <span class="date">2026-12-31 업데이트</span></p>
+    <h2>인간극장 경성 씨네 꿈꾸는 정원, 여주 온실 가족 이야기</h2>
+    <p class="post-excerpt">KBS1 인간극장 경성 씨네 꿈꾸는 정원 편의 방송 시간과 재방송, 여주 온실 농원 우경성 씨 가족 이야기를 정리했습니다.</p>
+  </div>
+</a>
+
+
 <a class="post-card" href="posts/교양_TV동물농장_MC_성우_방송시간_재방송.html">
   <img class="card-thumb" src="assets/photos/%EA%B5%90%EC%96%91_TV%EB%8F%99%EB%AC%BC%EB%86%8D%EC%9E%A5_MC_%EC%84%B1%EC%9A%B0_%EB%B0%A9%EC%86%A1%EC%8B%9C%EA%B0%84_%EC%9E%AC%EB%B0%A9%EC%86%A1-s.webp" alt="" width="480" height="270" loading="lazy">
   <div class="card-body">
     <p class="post-meta"><span class="badge" style="background:#a34a14">교양·맛집</span> <span class="date">2026-12-30</span></p>
     <h2>TV 동물농장 MC 4명과 바뀐 성우, 재방송·방송시간 정리</h2>
     <p class="post-excerpt">SBS TV 동물농장의 진행자 4명, 안지환에서 남도형으로 바뀐 성우, 송년특집 재방송과 새해 첫 방송 시간을 정리했습니다.</p>
-  </div>
-</a>
-
-
-<a class="post-card" href="posts/교양_인간극장_경성씨네_꿈꾸는정원_여주_온실.html">
-  <img class="card-thumb" src="assets/photos/%EA%B5%90%EC%96%91_%EC%9D%B8%EA%B0%84%EA%B7%B9%EC%9E%A5_%EA%B2%BD%EC%84%B1%EC%94%A8%EB%84%A4_%EA%BF%88%EA%BE%B8%EB%8A%94%EC%A0%95%EC%9B%90_%EC%97%AC%EC%A3%BC_%EC%98%A8%EC%8B%A4-s.webp" alt="" width="480" height="270" loading="lazy">
-  <div class="card-body">
-    <p class="post-meta"><span class="badge" style="background:#a34a14">교양·맛집</span> <span class="date">2026-12-23</span></p>
-    <h2>인간극장 경성 씨네 꿈꾸는 정원, 여주 온실 가족 이야기</h2>
-    <p class="post-excerpt">KBS1 인간극장 경성 씨네 꿈꾸는 정원 편의 방송 시간과 재방송, 여주 온실 농원 우경성 씨 가족 이야기를 정리했습니다.</p>
   </div>
 </a>
 
@@ -254,11 +254,15 @@
 })();
 
 (function () {
-  // 맨 위로 가기: 일정 스크롤 이상 내려가면 나타남
-  var btn = document.getElementById("back-to-top");
+  // 맨 위로 가기: 읽어 내려가는 동안은 글자를 가리지 않게 숨기고, 위로 올릴 때와 글 끝에서만 보여 준다
+  var btn = document.getElementById("back-to-top"), last = window.scrollY;
   window.addEventListener("scroll", function () {
-    btn.hidden = window.scrollY < 400;
-  });
+    var y = window.scrollY, atEnd = y + window.innerHeight > document.documentElement.scrollHeight - 300;
+    if (y < 800) btn.hidden = true;
+    else if (atEnd || y < last - 8) btn.hidden = false;
+    else if (y > last + 8) btn.hidden = true;
+    if (Math.abs(y - last) > 8) last = y;
+  }, {passive: true});
   btn.addEventListener("click", function () {
     window.scrollTo({top: 0, behavior: "smooth"});
   });
